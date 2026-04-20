@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fair-pricing-bandit"
+version = "0.1.0"
+description = "Contextual-bandit dynamic pricing with demographic-parity, equal-opportunity, and individual fairness constraints."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Murat Ova", email = "murat@productphilosophy.com" }]
+requires-python = ">=3.9"
+keywords = [
+    "contextual-bandit",
+    "dynamic-pricing",
+    "fairness",
+    "linucb",
+    "thompson-sampling",
+    "demographic-parity",
+    "equal-opportunity",
+    "revenue-management",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+]
+
+[project.urls]
+Homepage = "https://productphilosophy.com/articles/dynamic-pricing-contextual-bandits-fairness"
+Source = "https://github.com/benovamurat/fair-pricing-bandit"
+Article = "https://productphilosophy.com/articles/dynamic-pricing-contextual-bandits-fairness"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra --strict-markers"
